@@ -11,12 +11,12 @@ router.get("/", authMiddleware, cartController.getCart);
 
 // add to cart
 router.post("/", authMiddleware, cartController.addToCart);
+// clear cart
+router.delete("/clear/all", authMiddleware, cartController.clearCart);
 
 // remove item
 router.delete("/:productId", authMiddleware, cartController.removeFromCart);
 
-// clear cart
-router.delete("/clear/all", authMiddleware, cartController.clearCart);
 
 router.put(
   "/decrease/:productId",

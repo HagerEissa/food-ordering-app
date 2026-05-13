@@ -17,7 +17,7 @@ const NavbarComponent = () => {
 
   const [openMenu, setOpenMenu] = useState(false);
 
-  const { token } = useSelector((state) => state.auth);
+  const { token, user } = useSelector((state) => state.auth);
 
   const { cart } = useSelector((state) => state.cart);
 
@@ -102,6 +102,15 @@ const NavbarComponent = () => {
               className="font-medium text-gray-700 hover:text-orange-500 transition"
             >
               {t("orders")}
+            </button>
+          )}
+
+          {user?.role === "admin" && (
+            <button
+              onClick={() => navigate("/admin")}
+              className="font-medium text-gray-700 hover:text-orange-500 transition"
+            >
+              Dashboard
             </button>
           )}
         </div>
@@ -257,6 +266,17 @@ const NavbarComponent = () => {
                   >
                     {t("logout")}
                   </button>
+                  {user?.role === "admin" && (
+                    <button
+                      onClick={() => {
+                        navigate("/admin");
+                        setOpenMenu(false);
+                      }}
+                      className="text-left py-2 font-medium text-orange-500"
+                    >
+                      Dashboard
+                    </button>
+                  )}
                 </>
               )}
 

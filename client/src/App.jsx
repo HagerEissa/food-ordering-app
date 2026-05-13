@@ -15,6 +15,7 @@ import OrdersPage from "./pages/admin/OrdersPage";
 import ProductsPage from "./pages/admin/ProductsPage";
 import DashboardPage from "./pages/admin/DashboardPage";
 import NotFound from "./pages/notFound";
+import ProtectedRoute from "./routes/Protected Route";
 function App() {
   return (
     <BrowserRouter>
@@ -26,9 +27,35 @@ function App() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/orders" element={<OrderPage />} />
-        <Route path="/admin" element={<DashboardPage />} />
+        {/* <Route path="/admin" element={<DashboardPage />} />
         <Route path="/admin/products" element={<ProductsPage />} />
-        <Route path="/admin/orders" element={<OrdersPage />} />
+        <Route path="/admin/orders" element={<OrdersPage />} /> */}
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute adminOnly={true}>
+              <DashboardPage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin/products"
+          element={
+            <ProtectedRoute adminOnly={true}>
+              <ProductsPage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin/orders"
+          element={
+            <ProtectedRoute adminOnly={true}>
+              <OrdersPage />
+            </ProtectedRoute>
+          }
+        />
 
         <Route path="*" element={<NotFound />} />
       </Routes>
