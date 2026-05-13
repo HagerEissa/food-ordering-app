@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #ff6b35;
+  --color-secondary: #ffb703;
+
+  --color-on-surface: #111827;
+  --color-muted: #6b7280;
+
+  --bg-default: #f8fafc;
+  --surface: #ffffff;
+}
+
+/* CUSTOM CLASSES */
+
+.bg-primary {
+  background-color: var(--color-primary);
+}
+
+.bg-secondary {
+  background-color: var(--color-secondary);
+}
+
+.bg-default {
+  background-color: var(--bg-default);
+}
+
+.bg-surface {
+  background-color: var(--surface);
+}
+
+.text-primary {
+  color: var(--color-primary);
+}
+
+.text-secondary {
+  color: var(--color-secondary);
+}
+
+.text-on-surface {
+  color: var(--color-on-surface);
+}
+
+.text-muted {
+  color: var(--color-muted);
+}
+
+.border-primary {
+  border-color: var(--color-primary);
+}
