@@ -19,7 +19,7 @@ const app = express();
 // );
 
 app.use(cors({
-  origin: "*",
+  origin: "https://food-ordering-app-theta-three.vercel.app/",
   credentials: true
 }));
 app.use(express.json());
